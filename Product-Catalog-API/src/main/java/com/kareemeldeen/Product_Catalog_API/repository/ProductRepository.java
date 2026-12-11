@@ -1,13 +1,12 @@
 package com.kareemeldeen.Product_Catalog_API.repository;
 
 import com.kareemeldeen.Product_Catalog_API.entity.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
-import java.util.List;
 
-public interface ProductRepository {
-    public void save(Product product);
-    public List<Product> findAll();
-    public Product findById(int id);
-    public void delete(int id);
-    public Product update(Product product);
+//@RepositoryRestResource(path="products")
+public interface ProductRepository extends JpaRepository<Product, Integer> {
+
+    //No code needed
 }

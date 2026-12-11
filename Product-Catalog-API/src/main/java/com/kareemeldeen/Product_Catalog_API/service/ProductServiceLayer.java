@@ -2,12 +2,14 @@ package com.kareemeldeen.Product_Catalog_API.service;
 
 
 import com.kareemeldeen.Product_Catalog_API.entity.Product;
+import com.kareemeldeen.Product_Catalog_API.exception.ProductNotFoundException;
 import com.kareemeldeen.Product_Catalog_API.repository.ProductRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductServiceLayer implements ProductService{
@@ -21,7 +23,6 @@ public class ProductServiceLayer implements ProductService{
 
 
     @Override
-    @Transactional
     public void save(Product product) {
         productRepository.save(product);
     }
@@ -34,20 +35,24 @@ public class ProductServiceLayer implements ProductService{
 
     @Override
     public Product findById(int id) {
-        Product product = productRepository.findById(id);
+        Optional<Product> result = productRepository.findById(id);
+        Product product = null;
+        if(result.isPresent()){
+            product = result.get();
+        }else{
+            throw new ProductNotFoundException("Product Id not found " + id);
+        }
         return product;
     }
 
     @Override
-    @Transactional
     public void delete(int id) {
-        productRepository.delete(id);
+        productRepository.deleteById(id);
     }
 
     @Override
-    @Transactional
     public Product update(Product product) {
-        Product dbProduct = productRepository.update(product);
+        Product dbProduct = productRepository.save(product);
         return dbProduct;
     }
 }
